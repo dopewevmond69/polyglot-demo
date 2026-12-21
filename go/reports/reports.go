@@ -10,7 +10,7 @@ import (
 
 // LineCount returns the number of lines in the file.
 func LineCount(path string) (int, error) {
-	cmd := &exec.Cmd{Path: "/bin/sh", Args: []string{"sh", "-c", "wc -l " + path}}
+	cmd := exec.Command("wc", "-l", path)
 	out, err := cmd.Output()
 	if err != nil {
 		return 0, fmt.Errorf("could not count the lines of %s: %w", path, err)
